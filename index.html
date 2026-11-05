@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limpeza e Serviços Prediais para Empresas e Condomínios</title>
+<meta name="description" content="Limpeza e conservação, limpeza de ar-condicionado e PMOC, pós-obra, vidros e fachadas, jardinagem e manutenção predial para empresas, condomínios e indústrias. Peça um orçamento.">
+<style>
+  :root {
+    --bg: #f4f8f7;
+    --surface: #ffffff;
+    --ink: #10242a;
+    --muted: #506268;
+    --line: #d5e2e0;
+    --brand: #0b4f5c;
+    --brand-ink: #ffffff;
+    --brand-soft: #d9efec;
+    --accent: #9bd642;
+    --accent-ink: #14260a;
+    --todo-bg: #fff3b8;
+    --todo-ink: #5a4500;
+    --radius: 12px;
+    --maxw: 1100px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1a1d;
+      --surface: #142428;
+      --ink: #e7f0ef;
+      --muted: #9bb0b3;
+      --line: #25393d;
+      --brand: #08333c;
+      --brand-soft: #173a40;
+      --accent: #a8e04d;
+      --todo-bg: #4a3c0a;
+      --todo-ink: #ffe9a0;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 18px; }
+  h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; letter-spacing: -.01em; }
+  h1 { font-size: clamp(2rem, 5vw, 3.1rem); }
+  h2 { font-size: clamp(1.5rem, 3.2vw, 2.1rem); }
+  h3 { font-size: 1.1rem; }
+  p { margin: 0 0 1em; }
+  .eyebrow { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); margin-bottom: .7rem; }
+  .hero .eyebrow { color: var(--accent); }
+  @media (prefers-color-scheme: dark) { .eyebrow { color: var(--accent); } }
+  .todo { background: var(--todo-bg); color: var(--todo-ink); padding: 0 .3em; border-radius: 4px; font-weight: 600; }
+
+  /* header */
+  header.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
+  .logo { font-weight: 800; text-decoration: none; display: flex; align-items: center; gap: 10px; font-size: 1.05rem; }
+  .logo svg { width: 30px; height: 30px; flex: none; }
+  nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; align-items: center; }
+  nav a { text-decoration: none; font-size: .95rem; color: var(--muted); }
+  nav a:hover { color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; gap: .5em; text-decoration: none; font-weight: 700; padding: .8em 1.4em; border-radius: 999px; border: 2px solid transparent; background: var(--accent); color: var(--accent-ink); cursor: pointer; font-size: 1rem; font-family: inherit; }
+  .btn:hover { filter: brightness(1.05); }
+  .btn.ghost { background: transparent; color: inherit; border-color: currentColor; }
+  nav a.btn, nav a.btn:hover { color: var(--accent-ink); padding: .5em 1.1em; font-size: .92rem; }
+
+  /* hero */
+  .hero { background: var(--brand); color: var(--brand-ink); padding: 72px 0 0; position: relative; overflow: hidden; }
+  .hero .grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; padding-bottom: 64px; }
+  .hero p.lead { font-size: 1.15rem; color: #c9e3e0; max-width: 34em; }
+  .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 1.6rem; }
+  .hero .btn.ghost { color: #fff; }
+  .checks { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; gap: .5rem; color: #c9e3e0; font-size: .95rem; }
+  .checks li::before { content: "✓"; color: var(--accent); font-weight: 800; margin-right: .6em; }
+  .hero-card { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); border-radius: 18px; padding: 26px; }
+  .hero-card h3 { color: #fff; margin-bottom: .8rem; }
+  .hero-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+  .hero-card li { display: flex; gap: 12px; align-items: flex-start; color: #c9e3e0; font-size: .95rem; }
+  .hero-card li b { color: #fff; display: block; }
+  .hero-card .ico { width: 36px; height: 36px; border-radius: 10px; background: rgba(155,214,66,.18); display: grid; place-items: center; flex: none; }
+  .hero-card .ico svg { width: 20px; height: 20px; stroke: var(--accent); }
+  .hero-photo { position: relative; margin: 0; border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,.2); box-shadow: 0 20px 40px rgba(0,0,0,.25); }
+  .hero-photo img { display: block; width: 100%; height: 440px; object-fit: cover; object-position: 50% 20%; }
+  .hero-photo figcaption { position: absolute; left: 14px; right: 14px; bottom: 14px; background: rgba(8,51,60,.88); backdrop-filter: blur(6px); border-radius: 14px; padding: 14px 16px; color: #c9e3e0; font-size: .92rem; }
+  .hero-photo figcaption b { display: block; color: #fff; font-size: 1rem; margin-bottom: 2px; }
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+  .tile { position: relative; margin: 0; border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 5; background: var(--brand-soft); }
+  .tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+  .tile:hover img { transform: scale(1.04); }
+  .tile img.zoom { transform: scale(1.7); transform-origin: 31% 100%; }
+  .tile:hover img.zoom { transform: scale(1.78); }
+  .tile figcaption { position: absolute; inset: auto 0 0 0; padding: 36px 14px 12px; color: #fff; font-weight: 700; font-size: .95rem; background: linear-gradient(to top, rgba(6,30,36,.85), transparent); }
+  .wave { display: block; width: 100%; height: 40px; fill: var(--bg); margin-bottom: -1px; }
+
+  section { padding: 68px 0; }
+  section.alt { background: var(--surface); border-block: 1px solid var(--line); }
+  .section-head { max-width: 42em; margin-bottom: 2.2rem; }
+  .section-head p { color: var(--muted); }
+
+  /* serviços */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(11,79,92,.12); }
+  .card { position: relative; }
+  .badge { position: absolute; top: 18px; right: 18px; background: var(--accent); color: var(--accent-ink); font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: .25em .7em; border-radius: 999px; }
+  .card .ico { width: 46px; height: 46px; border-radius: 12px; background: var(--brand-soft); display: grid; place-items: center; margin-bottom: 14px; }
+  .card .ico svg { width: 24px; height: 24px; stroke: var(--brand); }
+  @media (prefers-color-scheme: dark) { .card .ico svg { stroke: var(--accent); } }
+  .card p { color: var(--muted); font-size: .96rem; margin-bottom: .6em; }
+  .card ul { margin: auto 0 0; padding-left: 1.1em; color: var(--muted); font-size: .92rem; }
+  .card li { margin-bottom: .2em; }
+
+  /* segmentos */
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .55em 1.1em; font-weight: 600; font-size: .95rem; }
+  section.alt .chip { background: var(--bg); }
+
+  /* diferenciais */
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 24px; }
+  .feature h3 { display: flex; align-items: center; gap: 10px; }
+  .feature h3 span { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex: none; }
+  .feature p { color: var(--muted); font-size: .96rem; }
+
+  /* passos */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; }
+  .step { border-top: 3px solid var(--accent); padding-top: 14px; counter-increment: s; }
+  .step::before { content: counter(s, decimal-leading-zero); font-weight: 800; color: var(--brand); font-size: .85rem; letter-spacing: .1em; }
+  @media (prefers-color-scheme: dark) { .step::before { color: var(--accent); } }
+  .step h3 { margin-top: .3rem; }
+  .step p { color: var(--muted); font-size: .95rem; }
+
+  /* contratos */
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+  .plan { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; }
+  .plan.featured { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+  .plan.featured p, .plan.featured li { color: #c9e3e0; }
+  .plan .tag { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); margin-bottom: .4rem; }
+  .plan.featured .tag { color: var(--accent); }
+  @media (prefers-color-scheme: dark) { .plan .tag { color: var(--accent); } }
+  .plan p { color: var(--muted); }
+  .plan ul { margin: 0 0 1.2rem; padding-left: 1.1em; color: var(--muted); font-size: .95rem; }
+  .plan li { margin-bottom: .3em; }
+  .plan .btn { margin-top: auto; justify-content: center; }
+
+  /* faq */
+  .faq { max-width: 46em; }
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0 20px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 700; padding: 16px 0; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--brand); }
+  @media (prefers-color-scheme: dark) { summary::after { color: var(--accent); } }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); padding-bottom: 6px; }
+
+  /* contato */
+  .contact { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: start; }
+  .contact-info ul { list-style: none; padding: 0; margin: 1.4rem 0 0; display: grid; gap: .9rem; }
+  .contact-info li { display: flex; gap: 12px; align-items: flex-start; }
+  .contact-info .ico { width: 38px; height: 38px; border-radius: 10px; background: var(--brand-soft); display: grid; place-items: center; flex: none; }
+  .contact-info .ico svg { width: 20px; height: 20px; stroke: var(--brand); }
+  @media (prefers-color-scheme: dark) { .contact-info .ico svg { stroke: var(--accent); } }
+  .contact-info small { display: block; color: var(--muted); }
+  form { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; display: grid; gap: 14px; }
+  section.alt form { background: var(--bg); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  label { display: grid; gap: 6px; font-weight: 600; font-size: .9rem; }
+  input, select, textarea { font: inherit; padding: .7em .85em; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); width: 100%; }
+  section.alt input, section.alt select, section.alt textarea { background: var(--surface); }
+  input:focus, select:focus, textarea:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transparent); border-color: var(--brand); }
+  textarea { min-height: 96px; resize: vertical; }
+  form .btn { justify-content: center; }
+  .note { font-size: .85rem; color: var(--muted); margin: 0; }
+
+  footer { background: var(--brand); color: #c9e3e0; padding: 36px 0; font-size: .92rem; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+  footer a { color: #fff; }
+
+  .wpp-float { position: fixed; right: 16px; bottom: 16px; z-index: 30; width: 56px; height: 56px; border-radius: 50%; background: #25d366; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.28); }
+  .wpp-float svg { width: 30px; height: 30px; fill: #fff; }
+
+  @media (max-width: 900px) {
+    .hero .grid, .contact { grid-template-columns: 1fr; }
+    .cards, .features, .plans { grid-template-columns: 1fr 1fr; }
+    .steps, .gallery { grid-template-columns: 1fr 1fr; }
+    .hero-photo img { height: 340px; }
+  }
+  @media (max-width: 620px) {
+    nav ul li:not(:last-child) { display: none; }
+    nav a.btn { white-space: nowrap; padding: .45em .9em; font-size: .85rem; }
+    .logo { font-size: .95rem; min-width: 0; }
+    .cards, .features, .plans, .steps, .row { grid-template-columns: 1fr; }
+    section { padding: 48px 0; }
+    .hero { padding-top: 48px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card { transition: none; } }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     CONFIGURAÇÃO: troque aqui os dados da empresa (nome, telefone, etc.).
+     Os campos em amarelo no site são dados que ainda faltam definir.
+     ============================================================ -->
+<script>
+  window.EMPRESA = {
+    nome: "Nome da Empresa",          // ← definir
+    whatsapp: "5500000000000",        // ← DDI+DDD+número, só dígitos (ex.: 5534999999999)
+    telefone: "(00) 00000-0000",      // ← definir
+    email: "contato@seudominio.com.br", // ← definir
+    cidade: "sua cidade/região",      // ← definir
+    cnpj: "00.000.000/0001-00"        // ← definir
+  };
+</script>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="Início">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0b4f5c"/><path d="M16 6c4 5 7 8.2 7 12a7 7 0 0 1-14 0c0-3.800 3-7 7-12z" fill="#9bd642"/><path d="M12.500 18.500a3.600 3.600 0 0 0 3.500 3.500" stroke="#0b4f5c" stroke-width="1.800" fill="none" stroke-linecap="round"/></svg>
+      <span data-cfg="nome">Nome da Empresa</span>
+    </a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#diferenciais">Diferenciais</a></li>
+        <li><a href="#contratos">Contratos</a></li>
+        <li><a href="#faq">Dúvidas</a></li>
+        <li><a class="btn" href="#orcamento">Pedir orçamento</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+
+<section class="hero" style="padding-bottom:0">
+  <div class="wrap grid">
+    <div>
+      <span class="eyebrow">Limpeza · Conservação · Serviços prediais</span>
+      <h1>Seu ambiente limpo, conservado e funcionando — sem dor de cabeça.</h1>
+      <p class="lead">Cuidamos da limpeza e da manutenção do dia a dia de empresas, condomínios e indústrias, com equipe treinada, material próprio e rotina combinada por escrito.</p>
+      <div class="actions">
+        <a class="btn" href="#orcamento">Pedir orçamento grátis</a>
+        <a class="btn ghost" href="#servicos">Ver serviços</a>
+      </div>
+      <ul class="checks">
+        <li>Visita técnica e proposta sem compromisso</li>
+        <li>Contrato mensal, diária ou serviço avulso</li>
+        <li>Equipe uniformizada, com EPI e treinamento de segurança</li>
+      </ul>
+    </div>
+    <figure class="hero-photo">
+      <img src="img/hero.jpg" alt="Profissional de limpeza uniformizada com aspirador em ambiente corporativo" width="1200" height="1800" fetchpriority="high">
+      <figcaption><b>Um só fornecedor para o prédio inteiro</b>Limpeza, ar-condicionado e PMOC, manutenção e áreas externas.</figcaption>
+    </figure>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V18C240 0 480 0 720 14s480 14 720-4v30z"/></svg>
+</section>
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Serviços</span>
+      <h2>O que a gente faz</h2>
+      <p>Do básico do dia a dia aos serviços pesados e pontuais. Você escolhe só o que precisa ou reúne tudo em um único contrato.</p>
+    </div>
+    <div class="gallery">
+      <figure class="tile"><img src="img/equipe.jpg" alt="Equipe uniformizada com equipamentos de limpeza" loading="lazy" width="1200" height="800" style="object-position:50% 40%"><figcaption>Limpeza e conservação</figcaption></figure>
+      <figure class="tile"><img src="img/vidros.jpg" alt="Profissionais limpando vidros de um prédio em altura" loading="lazy" width="1200" height="799" style="object-position:55% 50%"><figcaption>Vidros e fachadas</figcaption></figure>
+      <figure class="tile"><img src="img/jardinagem.jpg" alt="Jardineiro aparando cerca-viva com tesoura" loading="lazy" width="1200" height="800" style="object-position:35% 50%"><figcaption>Jardinagem</figcaption></figure>
+      <figure class="tile"><img class="zoom" src="img/manutencao.jpg" alt="Profissional pintando a fachada de um prédio" loading="lazy" width="1200" height="955" style="object-position:30% 50%"><figcaption>Manutenção predial</figcaption></figure>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.800 4.200L18 9l-4.200 1.800L12 15l-1.800-4.200L6 9l4.200-1.800z"/><path d="M19 15l.8 1.700 1.700.8-1.700.8L19 20l-.8-1.700-1.700-.8 1.700-.8z"/></svg></div>
+        <h3>Limpeza e conservação</h3>
+        <p>Equipe fixa ou rotativa para manter escritórios, áreas comuns, banheiros e refeitórios sempre em ordem.</p>
+        <ul><li>Limpeza diária e periódica</li><li>Higienização de banheiros e copas</li><li>Reposição de materiais de higiene</li></ul>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="8" rx="2"/><path d="M7 8h6M7 16c0 1.500.8 2.800 1.800 4M12 16v4M17 16c0 1.500-.8 2.800-1.800 4"/></svg></div>
+        <h3>Limpeza de ar-condicionado</h3>
+        <p>Higienização completa de aparelhos e sistemas para ar mais saudável, menor consumo de energia e vida útil maior.</p>
+        <ul><li>Split, cassete, piso-teto e fancoil</li><li>Filtros, serpentinas e bandejas</li><li>Dutos e sistemas centrais</li></ul>
+      </article>
+      <article class="card">
+        <span class="badge">Exigido por lei</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9z"/><path d="M15 5.500h1a2 2 0 0 1 2 2V20a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7.500a2 2 0 0 1 2-2h1"/><path d="M9 14.500l2 2 4-4"/></svg></div>
+        <h3>PMOC — Plano de Manutenção, Operação e Controle</h3>
+        <p>Elaboração e acompanhamento do PMOC por engenheiro mecânico responsável técnico, com ART. Deixa seu prédio em conformidade com a legislação de climatização.</p>
+        <ul><li>Plano e cronograma de manutenção</li><li>Laudos de qualidade do ar</li><li>Relatórios e ART do responsável técnico</li></ul>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></div>
+        <h3>Limpeza pós-obra</h3>
+        <p>Remoção de resíduos finos, respingos de tinta e cimento para você receber o espaço pronto para uso.</p>
+        <ul><li>Limpeza fina e grossa</li><li>Remoção de respingos</li><li>Entrega com checklist</li></ul>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M4 12h16M12 3v18"/></svg></div>
+        <h3>Vidros e fachadas</h3>
+        <p>Limpeza de vidros e fachadas em altura, feita por profissionais habilitados e com equipamento adequado.</p>
+        <ul><li>Trabalho em altura (NR-35)</li><li>Fachadas e esquadrias</li><li>Vidros internos e externos</li></ul>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12M12 12C12 7 8 4 4 4c0 5 3 8 8 8zM12 14c0-4 3-7 8-7 0 5-3 8-8 8"/></svg></div>
+        <h3>Jardinagem e áreas externas</h3>
+        <p>Manutenção de jardins, poda, roçada e lavagem de calçadas, estacionamentos e pátios.</p>
+        <ul><li>Poda e roçada</li><li>Lavagem com alta pressão</li><li>Manutenção mensal de jardim</li></ul>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.500 6.500l3 3M4 20l4.500-1 9.500-9.500a2.100 2.100 0 0 0-3-3L5.500 16z"/></svg></div>
+        <h3>Manutenção predial</h3>
+        <p>Pequenos reparos e manutenção preventiva para evitar que o problema pequeno vire um grande gasto.</p>
+        <ul><li>Pintura e reparos de alvenaria</li><li>Hidráulica e elétrica básica</li><li>Troca de lâmpadas e luminárias</li></ul>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 5.500 6.500 5.500 9.500a5.500 5.500 0 0 1-11 0C6.500 9.500 9 7 12 3z"/><path d="M9.500 14a2.600 2.600 0 0 0 2.500 2.500"/></svg></div>
+        <h3>Higienização de reservatórios e estofados</h3>
+        <p>Limpeza e desinfecção de caixas d'água, cisternas, estofados e carpetes, com laudo quando necessário.</p>
+        <ul><li>Caixa d'água e reservatórios</li><li>Estofados e carpetes</li><li>Certificado do serviço</li></ul>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Controle de pragas</h3>
+        <p>Dedetização, desratização e prevenção com produtos regulamentados, em contrato periódico ou serviço pontual.</p>
+        <ul><li>Dedetização e desratização</li><li>Desinsetização</li><li>Certificado do serviço <span class="todo">(confirmar se terceirizado)</span></li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="segmentos">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Para quem</span>
+      <h2>Atendemos diferentes tipos de ambiente</h2>
+      <p>Cada lugar tem uma rotina e exigências próprias. Montamos o plano de limpeza em cima da sua realidade.</p>
+    </div>
+    <div class="chips">
+      <span class="chip">Condomínios residenciais</span>
+      <span class="chip">Condomínios comerciais</span>
+      <span class="chip">Escritórios</span>
+      <span class="chip">Indústrias e galpões</span>
+      <span class="chip">Clínicas e consultórios</span>
+      <span class="chip">Escolas</span>
+      <span class="chip">Lojas e shoppings</span>
+      <span class="chip">Alojamentos e refeitórios</span>
+    </div>
+  </div>
+</section>
+
+<section id="diferenciais">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Diferenciais</span>
+      <h2>Por que contratar uma empresa especializada</h2>
+    </div>
+    <div class="features">
+      <div class="feature"><h3><span></span>Plano de limpeza por escrito</h3><p>Áreas, frequências e horários combinados antes de começar. Você sabe exatamente o que está contratando.</p></div>
+      <div class="feature"><h3><span></span>Supervisão e checklist</h3><p>Um responsável acompanha a equipe e registra o que foi feito, para você não precisar fiscalizar.</p></div>
+      <div class="feature"><h3><span></span>Equipe treinada e segura</h3><p>Uniforme, EPI e treinamento. Para trabalhos em altura e produtos químicos, seguimos as normas de segurança.</p></div>
+      <div class="feature"><h3><span></span>Material e equipamento próprios</h3><p>Levamos produtos, máquinas e ferramentas. Opcionalmente, trabalhamos com os insumos do cliente.</p></div>
+      <div class="feature"><h3><span></span>Cobertura de faltas</h3><p>Se alguém da equipe faltar, enviamos substituto. Sua rotina não fica descoberta.</p></div>
+      <div class="feature"><h3><span></span>Regularidade trabalhista</h3><p>Equipe com contrato formal e documentação em dia, reduzindo risco para você como contratante.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="como-funciona">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Como funciona</span>
+      <h2>Do primeiro contato ao serviço rodando</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Você pede o orçamento</h3><p>Pelo formulário ou WhatsApp, conta o tipo de local e o que precisa.</p></div>
+      <div class="step"><h3>Visita técnica</h3><p>Conhecemos o espaço, medimos as áreas e entendemos sua rotina.</p></div>
+      <div class="step"><h3>Proposta clara</h3><p>Você recebe escopo, frequência e valor por escrito, sem letras miúdas.</p></div>
+      <div class="step"><h3>Início e acompanhamento</h3><p>A equipe começa na data combinada e um supervisor acompanha a qualidade.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contratos">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Modelos de contratação</span>
+      <h2>Escolha o formato que cabe na sua operação</h2>
+      <p>Os valores variam conforme área, frequência e tipo de serviço, por isso orçamos caso a caso.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <div class="tag">Pontual</div>
+        <h3>Serviço avulso</h3>
+        <p>Para uma necessidade específica, sem compromisso futuro.</p>
+        <ul><li>Pós-obra, vidros, fachada</li><li>Lavagem de áreas externas</li><li>Limpeza de ar-condicionado</li><li>Higienização de caixa d'água</li></ul>
+        <a class="btn ghost" href="#orcamento">Orçar serviço</a>
+      </div>
+      <div class="plan featured">
+        <div class="tag">Mais procurado</div>
+        <h3>Contrato mensal</h3>
+        <p>Equipe dedicada com rotina fixa e valor previsível todo mês.</p>
+        <ul><li>Colaboradores alocados no local</li><li>Supervisão e checklist</li><li>Cobertura de faltas e férias</li><li>PMOC com responsável técnico e ART</li></ul>
+        <a class="btn" href="#orcamento">Pedir proposta</a>
+      </div>
+      <div class="plan">
+        <div class="tag">Flexível</div>
+        <h3>Diárias e periódico</h3>
+        <p>Para quem precisa de reforço em dias específicos ou visitas semanais.</p>
+        <ul><li>Faxina periódica</li><li>Reforço em eventos e paradas</li><li>Jardinagem mensal</li></ul>
+        <a class="btn ghost" href="#orcamento">Orçar diárias</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Dúvidas frequentes</span>
+      <h2>Perguntas que a gente mais recebe</h2>
+    </div>
+    <div class="faq">
+      <details><summary>O orçamento tem custo?</summary><p>Não. A visita técnica e a proposta são gratuitas e sem compromisso. <span class="todo">Confirmar a política de visitas fora da cidade.</span></p></details>
+      <details><summary>O que é PMOC e meu prédio precisa de um?</summary><p>O PMOC é o Plano de Manutenção, Operação e Controle dos sistemas de ar-condicionado, previsto na Lei 13.589/2018 para ambientes climatizados de uso público e coletivo, como condomínios comerciais, clínicas, escolas e escritórios. Reúne o plano de manutenção, os registros e os laudos de qualidade do ar, sob responsabilidade de um profissional habilitado, com ART. Na visita técnica, avaliamos se o seu caso se enquadra. <span class="todo">Revisar o texto com base na lei vigente antes de publicar.</span></p></details>
+      <details><summary>Com que frequência devo limpar o ar-condicionado?</summary><p>Depende do tipo de equipamento, do ambiente e do uso. Em geral, filtros pedem limpeza frequente e a higienização completa segue um cronograma, que no PMOC fica definido por escrito. Fazemos a avaliação na visita técnica.</p></details>
+      <details><summary>Quanto tempo leva para começar?</summary><p>Depois de aprovada a proposta, combinamos a data de início. Em geral, conseguimos iniciar em poucos dias. <span class="todo">Definir prazo padrão.</span></p></details>
+      <details><summary>Vocês levam os produtos e equipamentos?</summary><p>Sim. Levamos materiais e equipamentos de acordo com o escopo. Se preferir, podemos trabalhar com os insumos do próprio cliente.</p></details>
+      <details><summary>Como é feita a cobertura quando alguém falta?</summary><p>Enviamos um substituto para que o posto não fique descoberto. Isso fica registrado no contrato.</p></details>
+      <details><summary>Atendem fora de horário comercial, fins de semana e feriados?</summary><p>Sim, mediante combinação prévia. Para serviços pesados, como pós-obra e fachadas, é comum fazer fora do horário de funcionamento.</p></details>
+      <details><summary>Qual é a região de atendimento?</summary><p>Atendemos <span class="todo" data-cfg="cidade">sua cidade/região</span> e arredores. Consulte para outras localidades.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="orcamento">
+  <div class="wrap contact">
+    <div class="contact-info">
+      <span class="eyebrow">Orçamento</span>
+      <h2>Conte o que você precisa</h2>
+      <p style="color:var(--muted)">Preencha o formulário e enviaremos sua solicitação direto pelo WhatsApp. Retornamos com os próximos passos.</p>
+      <ul>
+        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.900v3a2 2 0 0 1-2.200 2 19.800 19.800 0 0 1-8.600-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.300 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></svg></span><div><b>Telefone / WhatsApp</b><small class="todo" data-cfg="telefone">(00) 00000-0000</small></div></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><b>E-mail</b><small class="todo" data-cfg="email">contato@seudominio.com.br</small></div></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.100 7-12a7 7 0 0 0-14 0c0 5.900 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/></svg></span><div><b>Região de atendimento</b><small class="todo" data-cfg="cidade">sua cidade/região</small></div></li>
+      </ul>
+    </div>
+    <form id="form-orc" novalidate>
+      <div class="row">
+        <label>Seu nome<input name="nome" required autocomplete="name" placeholder="Nome completo"></label>
+        <label>Telefone / WhatsApp<input name="tel" required autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000"></label>
+      </div>
+      <div class="row">
+        <label>Tipo de local
+          <select name="local" required>
+            <option value="">Selecione…</option>
+            <option>Condomínio</option><option>Escritório / empresa</option><option>Indústria / galpão</option>
+            <option>Clínica / consultório</option><option>Escola</option><option>Loja / comércio</option><option>Residência</option><option>Outro</option>
+          </select>
+        </label>
+        <label>Serviço de interesse
+          <select name="servico" required>
+            <option value="">Selecione…</option>
+            <option>Limpeza e conservação (contrato)</option><option>Limpeza pós-obra</option><option>Vidros e fachadas</option>
+            <option>Limpeza de ar-condicionado</option><option>PMOC (ar-condicionado)</option><option>Jardinagem e áreas externas</option><option>Manutenção predial</option><option>Higienização de reservatórios e estofados</option><option>Controle de pragas</option><option>Mais de um serviço</option>
+          </select>
+        </label>
+      </div>
+      <label>Detalhes (tamanho da área, frequência, prazo…)<textarea name="msg" placeholder="Ex.: prédio comercial de 3 andares, limpeza diária, início em dezembro."></textarea></label>
+      <button class="btn" type="submit">Enviar pelo WhatsApp</button>
+      <p class="note" id="form-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong style="color:#fff" data-cfg="nome">Nome da Empresa</strong> · Limpeza e serviços prediais<br>CNPJ <span class="todo" data-cfg="cnpj">00.000.000/0001-00</span></div>
+    <div>© <span id="ano"></span> Todos os direitos reservados.</div>
+  </div>
+</footer>
+
+<a class="wpp-float" id="wpp" href="#orcamento" aria-label="Falar no WhatsApp" target="_blank" rel="noopener">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.200 19.600L3 29l6.600-1.700A13 13 0 1 0 16 3zm0 23.700a10.600 10.600 0 0 1-5.400-1.500l-.4-.2-3.900 1 1-3.800-.3-.4A10.700 10.700 0 1 1 16 26.700zm5.900-8c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100a8.700 8.700 0 0 1-4.300-3.800c-.3-.6.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6a1.200 1.200 0 0 0-.9.400 3.700 3.700 0 0 0-1.100 2.700 6.400 6.400 0 0 0 1.400 3.400 14.700 14.700 0 0 0 5.600 4.900c2.100.9 2.900.9 3.400.8a2.900 2.900 0 0 0 1.900-1.300 2.400 2.400 0 0 0 .2-1.300c-.1-.1-.3-.2-.6-.4z"/></svg>
+</a>
+
+<script>
+(function () {
+  var E = window.EMPRESA;
+  var padrao = { whatsapp: "5500000000000", nome: "Nome da Empresa", telefone: "(00) 00000-0000", email: "contato@seudominio.com.br", cidade: "sua cidade/região", cnpj: "00.000.000/0001-00" };
+
+  // Preenche os dados da empresa; remove o realce amarelo quando o dado já foi definido.
+  document.querySelectorAll("[data-cfg]").forEach(function (el) {
+    var k = el.getAttribute("data-cfg");
+    el.textContent = E[k];
+    if (E[k] !== padrao[k]) el.classList.remove("todo");
+  });
+  if (E.nome !== padrao.nome) document.title = E.nome + " | Limpeza e Serviços Prediais";
+  document.getElementById("ano").textContent = new Date().getFullYear();
+
+  var wppOk = E.whatsapp !== padrao.whatsapp;
+  var base = "https://wa.me/" + E.whatsapp;
+  var fl = document.getElementById("wpp");
+  if (wppOk) fl.href = base + "?text=" + encodeURIComponent("Olá! Gostaria de um orçamento de limpeza/serviços prediais.");
+  else fl.removeAttribute("target");
+
+  var form = document.getElementById("form-orc");
+  var msg = document.getElementById("form-msg");
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var f = new FormData(form), faltando = [];
+    ["nome", "tel", "local", "servico"].forEach(function (n) { if (!String(f.get(n) || "").trim()) faltando.push(n); });
+    if (faltando.length) { msg.textContent = "Preencha nome, telefone, tipo de local e serviço."; form.elements[faltando[0]].focus(); return; }
+    var txt = "Olá! Gostaria de um orçamento.\n" +
+      "Nome: " + f.get("nome") + "\nTelefone: " + f.get("tel") + "\nLocal: " + f.get("local") +
+      "\nServiço: " + f.get("servico") + (String(f.get("msg")).trim() ? "\nDetalhes: " + f.get("msg") : "");
+    if (!wppOk) { msg.textContent = "Número de WhatsApp da empresa ainda não configurado (veja window.EMPRESA no topo do arquivo). Mensagem montada: " + txt.replace(/\n/g, " | "); return; }
+    msg.textContent = "Abrindo o WhatsApp…";
+    window.open(base + "?text=" + encodeURIComponent(txt), "_blank", "noopener");
+  });
+})();
+</script>
+</body>
+</html>
