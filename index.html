@@ -3,20 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Limpeza e Serviços Prediais para Empresas e Condomínios</title>
-<meta name="description" content="Limpeza e conservação, limpeza de ar-condicionado e PMOC, pós-obra, vidros e fachadas, jardinagem e manutenção predial para empresas, condomínios e indústrias. Peça um orçamento.">
+<title>ORBEX Clean | Limpeza e Serviços Prediais</title>
+<meta name="description" content="ORBEX Clean: limpeza e conservação, limpeza de ar-condicionado e PMOC, pós-obra, vidros e fachadas e manutenção predial para empresas, condomínios e indústrias. Peça um orçamento.">
+<link rel="canonical" href="https://orbexclean.com.br/">
+<meta property="og:title" content="ORBEX Clean | Limpeza e Serviços Prediais">
+<meta property="og:description" content="Limpeza, ar-condicionado, PMOC e manutenção predial para empresas, condomínios e indústrias.">
+<meta property="og:url" content="https://orbexclean.com.br/">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="img/orbex-icone-app.svg">
 <style>
   :root {
-    --bg: #f4f8f7;
+    --bg: #f4f6f9;
     --surface: #ffffff;
-    --ink: #10242a;
-    --muted: #506268;
-    --line: #d5e2e0;
-    --brand: #0b4f5c;
+    --ink: #06182B;
+    --muted: #4f5d70;
+    --line: #d9dee6;
+    --brand: #06182B;
     --brand-ink: #ffffff;
-    --brand-soft: #d9efec;
-    --accent: #9bd642;
-    --accent-ink: #14260a;
+    --brand-muted: #b9c6d6;
+    --brand-soft: #e8edf3;
+    --accent: #F26C06;
+    --accent-ink: #1a0b00;
+    --accent-text: #B45000;
     --todo-bg: #fff3b8;
     --todo-ink: #5a4500;
     --radius: 12px;
@@ -24,14 +32,14 @@
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0d1a1d;
-      --surface: #142428;
-      --ink: #e7f0ef;
-      --muted: #9bb0b3;
-      --line: #25393d;
-      --brand: #08333c;
-      --brand-soft: #173a40;
-      --accent: #a8e04d;
+      --bg: #040f1c;
+      --surface: #0b1f36;
+      --ink: #e8ecf1;
+      --muted: #9aa8b8;
+      --line: #1c3350;
+      --brand-soft: #12294a;
+      --accent: #F5832B;
+      --accent-text: #F5832B;
       --todo-bg: #4a3c0a;
       --todo-ink: #ffe9a0;
     }
@@ -46,7 +54,7 @@
   h2 { font-size: clamp(1.5rem, 3.2vw, 2.1rem); }
   h3 { font-size: 1.1rem; }
   p { margin: 0 0 1em; }
-  .eyebrow { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); margin-bottom: .7rem; }
+  .eyebrow { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-text); margin-bottom: .7rem; }
   .hero .eyebrow { color: var(--accent); }
   @media (prefers-color-scheme: dark) { .eyebrow { color: var(--accent); } }
   .todo { background: var(--todo-bg); color: var(--todo-ink); padding: 0 .3em; border-radius: 4px; font-weight: 600; }
@@ -56,6 +64,11 @@
   .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
   .logo { font-weight: 800; text-decoration: none; display: flex; align-items: center; gap: 10px; font-size: 1.05rem; }
   .logo svg { width: 30px; height: 30px; flex: none; }
+  .logo img { height: 36px; width: auto; display: block; }
+  .logo .sub, footer .sub { font-weight: 800; letter-spacing: .2em; font-size: .85rem; color: var(--accent-text); border-left: 2px solid var(--line); padding-left: 10px; }
+  .foot-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .foot-logo img { height: 34px; width: auto; display: block; }
+  footer .sub { color: var(--accent); border-left-color: rgba(255,255,255,.25); }
   nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; align-items: center; }
   nav a { text-decoration: none; font-size: .95rem; color: var(--muted); }
   nav a:hover { color: var(--ink); }
@@ -67,29 +80,29 @@
   /* hero */
   .hero { background: var(--brand); color: var(--brand-ink); padding: 72px 0 0; position: relative; overflow: hidden; }
   .hero .grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; padding-bottom: 64px; }
-  .hero p.lead { font-size: 1.15rem; color: #c9e3e0; max-width: 34em; }
+  .hero p.lead { font-size: 1.15rem; color: var(--brand-muted); max-width: 34em; }
   .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 1.6rem; }
   .hero .btn.ghost { color: #fff; }
-  .checks { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; gap: .5rem; color: #c9e3e0; font-size: .95rem; }
+  .checks { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; gap: .5rem; color: var(--brand-muted); font-size: .95rem; }
   .checks li::before { content: "✓"; color: var(--accent); font-weight: 800; margin-right: .6em; }
   .hero-card { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); border-radius: 18px; padding: 26px; }
   .hero-card h3 { color: #fff; margin-bottom: .8rem; }
   .hero-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
-  .hero-card li { display: flex; gap: 12px; align-items: flex-start; color: #c9e3e0; font-size: .95rem; }
+  .hero-card li { display: flex; gap: 12px; align-items: flex-start; color: var(--brand-muted); font-size: .95rem; }
   .hero-card li b { color: #fff; display: block; }
-  .hero-card .ico { width: 36px; height: 36px; border-radius: 10px; background: rgba(155,214,66,.18); display: grid; place-items: center; flex: none; }
+  .hero-card .ico { width: 36px; height: 36px; border-radius: 10px; background: rgba(242,108,6,.18); display: grid; place-items: center; flex: none; }
   .hero-card .ico svg { width: 20px; height: 20px; stroke: var(--accent); }
   .hero-photo { position: relative; margin: 0; border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,.2); box-shadow: 0 20px 40px rgba(0,0,0,.25); }
   .hero-photo img { display: block; width: 100%; height: 440px; object-fit: cover; object-position: 50% 20%; }
-  .hero-photo figcaption { position: absolute; left: 14px; right: 14px; bottom: 14px; background: rgba(8,51,60,.88); backdrop-filter: blur(6px); border-radius: 14px; padding: 14px 16px; color: #c9e3e0; font-size: .92rem; }
+  .hero-photo figcaption { position: absolute; left: 14px; right: 14px; bottom: 14px; background: rgba(6,24,43,.88); backdrop-filter: blur(6px); border-radius: 14px; padding: 14px 16px; color: var(--brand-muted); font-size: .92rem; }
   .hero-photo figcaption b { display: block; color: #fff; font-size: 1rem; margin-bottom: 2px; }
-  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
-  .tile { position: relative; margin: 0; border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 5; background: var(--brand-soft); }
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+  .tile { position: relative; margin: 0; border-radius: var(--radius); overflow: hidden; aspect-ratio: 1 / 1; background: var(--brand-soft); }
   .tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
   .tile:hover img { transform: scale(1.04); }
   .tile img.zoom { transform: scale(1.7); transform-origin: 31% 100%; }
   .tile:hover img.zoom { transform: scale(1.78); }
-  .tile figcaption { position: absolute; inset: auto 0 0 0; padding: 36px 14px 12px; color: #fff; font-weight: 700; font-size: .95rem; background: linear-gradient(to top, rgba(6,30,36,.85), transparent); }
+  .tile figcaption { position: absolute; inset: auto 0 0 0; padding: 36px 14px 12px; color: #fff; font-weight: 700; font-size: .95rem; background: linear-gradient(to top, rgba(6,24,43,.88), transparent); }
   .wave { display: block; width: 100%; height: 40px; fill: var(--bg); margin-bottom: -1px; }
 
   section { padding: 68px 0; }
@@ -100,11 +113,11 @@
   /* serviços */
   .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
-  .card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(11,79,92,.12); }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(6,24,43,.12); }
   .card { position: relative; }
   .badge { position: absolute; top: 18px; right: 18px; background: var(--accent); color: var(--accent-ink); font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: .25em .7em; border-radius: 999px; }
   .card .ico { width: 46px; height: 46px; border-radius: 12px; background: var(--brand-soft); display: grid; place-items: center; margin-bottom: 14px; }
-  .card .ico svg { width: 24px; height: 24px; stroke: var(--brand); }
+  .card .ico svg { width: 24px; height: 24px; stroke: var(--accent-text); }
   @media (prefers-color-scheme: dark) { .card .ico svg { stroke: var(--accent); } }
   .card p { color: var(--muted); font-size: .96rem; margin-bottom: .6em; }
   .card ul { margin: auto 0 0; padding-left: 1.1em; color: var(--muted); font-size: .92rem; }
@@ -124,7 +137,7 @@
   /* passos */
   .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; }
   .step { border-top: 3px solid var(--accent); padding-top: 14px; counter-increment: s; }
-  .step::before { content: counter(s, decimal-leading-zero); font-weight: 800; color: var(--brand); font-size: .85rem; letter-spacing: .1em; }
+  .step::before { content: counter(s, decimal-leading-zero); font-weight: 800; color: var(--accent-text); font-size: .85rem; letter-spacing: .1em; }
   @media (prefers-color-scheme: dark) { .step::before { color: var(--accent); } }
   .step h3 { margin-top: .3rem; }
   .step p { color: var(--muted); font-size: .95rem; }
@@ -132,9 +145,9 @@
   /* contratos */
   .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
   .plan { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; }
-  .plan.featured { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
-  .plan.featured p, .plan.featured li { color: #c9e3e0; }
-  .plan .tag { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); margin-bottom: .4rem; }
+  .plan.featured { background: var(--brand); color: var(--brand-ink); border: 2px solid var(--accent); }
+  .plan.featured p, .plan.featured li { color: var(--brand-muted); }
+  .plan .tag { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-text); margin-bottom: .4rem; }
   .plan.featured .tag { color: var(--accent); }
   @media (prefers-color-scheme: dark) { .plan .tag { color: var(--accent); } }
   .plan p { color: var(--muted); }
@@ -147,7 +160,7 @@
   details { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0 20px; margin-bottom: 10px; }
   summary { cursor: pointer; font-weight: 700; padding: 16px 0; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--brand); }
+  summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--accent-text); }
   @media (prefers-color-scheme: dark) { summary::after { color: var(--accent); } }
   details[open] summary::after { content: "–"; }
   details p { color: var(--muted); padding-bottom: 6px; }
@@ -157,7 +170,7 @@
   .contact-info ul { list-style: none; padding: 0; margin: 1.4rem 0 0; display: grid; gap: .9rem; }
   .contact-info li { display: flex; gap: 12px; align-items: flex-start; }
   .contact-info .ico { width: 38px; height: 38px; border-radius: 10px; background: var(--brand-soft); display: grid; place-items: center; flex: none; }
-  .contact-info .ico svg { width: 20px; height: 20px; stroke: var(--brand); }
+  .contact-info .ico svg { width: 20px; height: 20px; stroke: var(--accent-text); }
   @media (prefers-color-scheme: dark) { .contact-info .ico svg { stroke: var(--accent); } }
   .contact-info small { display: block; color: var(--muted); }
   form { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; display: grid; gap: 14px; }
@@ -166,12 +179,12 @@
   label { display: grid; gap: 6px; font-weight: 600; font-size: .9rem; }
   input, select, textarea { font: inherit; padding: .7em .85em; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); width: 100%; }
   section.alt input, section.alt select, section.alt textarea { background: var(--surface); }
-  input:focus, select:focus, textarea:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transparent); border-color: var(--brand); }
+  input:focus, select:focus, textarea:focus { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); border-color: var(--accent-text); }
   textarea { min-height: 96px; resize: vertical; }
   form .btn { justify-content: center; }
   .note { font-size: .85rem; color: var(--muted); margin: 0; }
 
-  footer { background: var(--brand); color: #c9e3e0; padding: 36px 0; font-size: .92rem; }
+  footer { background: var(--brand); color: var(--brand-muted); padding: 36px 0; font-size: .92rem; }
   footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
   footer a { color: #fff; }
 
@@ -181,14 +194,15 @@
   @media (max-width: 900px) {
     .hero .grid, .contact { grid-template-columns: 1fr; }
     .cards, .features, .plans { grid-template-columns: 1fr 1fr; }
-    .steps, .gallery { grid-template-columns: 1fr 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
     .hero-photo img { height: 340px; }
   }
   @media (max-width: 620px) {
     nav ul li:not(:last-child) { display: none; }
     nav a.btn { white-space: nowrap; padding: .45em .9em; font-size: .85rem; }
     .logo { font-size: .95rem; min-width: 0; }
-    .cards, .features, .plans, .steps, .row { grid-template-columns: 1fr; }
+    .cards, .features, .plans, .steps, .row, .gallery { grid-template-columns: 1fr; }
+    .tile { aspect-ratio: 16 / 10; }
     section { padding: 48px 0; }
     .hero { padding-top: 48px; }
   }
@@ -203,20 +217,23 @@
      ============================================================ -->
 <script>
   window.EMPRESA = {
-    nome: "Nome da Empresa",          // ← definir
-    whatsapp: "5500000000000",        // ← DDI+DDD+número, só dígitos (ex.: 5534999999999)
-    telefone: "(00) 00000-0000",      // ← definir
-    email: "contato@seudominio.com.br", // ← definir
-    cidade: "sua cidade/região",      // ← definir
+    nome: "ORBEX Clean",
+    whatsapp: "5513974058497",        // DDI+DDD+número, só dígitos (mesmo WhatsApp dos outros sites ORBEX)
+    telefone: "(13) 97405-8497",
+    email: "orbex.engenharia@gmail.com",
+    cidade: "Sorocaba e Baixada Santista",
     cnpj: "00.000.000/0001-00"        // ← definir
   };
 </script>
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#topo" aria-label="Início">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0b4f5c"/><path d="M16 6c4 5 7 8.2 7 12a7 7 0 0 1-14 0c0-3.800 3-7 7-12z" fill="#9bd642"/><path d="M12.500 18.500a3.600 3.600 0 0 0 3.500 3.500" stroke="#0b4f5c" stroke-width="1.800" fill="none" stroke-linecap="round"/></svg>
-      <span data-cfg="nome">Nome da Empresa</span>
+    <a class="logo" href="#topo" aria-label="ORBEX Clean, início">
+      <picture>
+        <source srcset="img/orbex-horizontal-sem-subtitulo-branco.svg" media="(prefers-color-scheme: dark)">
+        <img src="img/orbex-horizontal-sem-subtitulo.svg" alt="ORBEX">
+      </picture>
+      <span class="sub">CLEAN</span>
     </a>
     <nav aria-label="Principal">
       <ul>
@@ -250,7 +267,7 @@
     </div>
     <figure class="hero-photo">
       <img src="img/hero.jpg" alt="Profissional de limpeza uniformizada com aspirador em ambiente corporativo" width="1200" height="1800" fetchpriority="high">
-      <figcaption><b>Um só fornecedor para o prédio inteiro</b>Limpeza, ar-condicionado e PMOC, manutenção e áreas externas.</figcaption>
+      <figcaption><b>Um só fornecedor para o prédio inteiro</b>Limpeza, ar-condicionado, PMOC e manutenção predial.</figcaption>
     </figure>
   </div>
   <svg class="wave" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V18C240 0 480 0 720 14s480 14 720-4v30z"/></svg>
@@ -266,7 +283,6 @@
     <div class="gallery">
       <figure class="tile"><img src="img/equipe.jpg" alt="Equipe uniformizada com equipamentos de limpeza" loading="lazy" width="1200" height="800" style="object-position:50% 40%"><figcaption>Limpeza e conservação</figcaption></figure>
       <figure class="tile"><img src="img/vidros.jpg" alt="Profissionais limpando vidros de um prédio em altura" loading="lazy" width="1200" height="799" style="object-position:55% 50%"><figcaption>Vidros e fachadas</figcaption></figure>
-      <figure class="tile"><img src="img/jardinagem.jpg" alt="Jardineiro aparando cerca-viva com tesoura" loading="lazy" width="1200" height="800" style="object-position:35% 50%"><figcaption>Jardinagem</figcaption></figure>
       <figure class="tile"><img class="zoom" src="img/manutencao.jpg" alt="Profissional pintando a fachada de um prédio" loading="lazy" width="1200" height="955" style="object-position:30% 50%"><figcaption>Manutenção predial</figcaption></figure>
     </div>
     <div class="cards">
@@ -302,10 +318,10 @@
         <ul><li>Trabalho em altura (NR-35)</li><li>Fachadas e esquadrias</li><li>Vidros internos e externos</li></ul>
       </article>
       <article class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12M12 12C12 7 8 4 4 4c0 5 3 8 8 8zM12 14c0-4 3-7 8-7 0 5-3 8-8 8"/></svg></div>
-        <h3>Jardinagem e áreas externas</h3>
-        <p>Manutenção de jardins, poda, roçada e lavagem de calçadas, estacionamentos e pátios.</p>
-        <ul><li>Poda e roçada</li><li>Lavagem com alta pressão</li><li>Manutenção mensal de jardim</li></ul>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h8l3 3M6 8v6M11 8V5H7"/><path d="M17 13l4-1M17 16l4 2M15 18l1 3"/></svg></div>
+        <h3>Lavagem de áreas externas</h3>
+        <p>Lavagem de calçadas, estacionamentos, pátios e pisos externos com equipamento de alta pressão.</p>
+        <ul><li>Lavagem com alta pressão</li><li>Calçadas, garagens e pátios</li><li>Serviço avulso ou periódico</li></ul>
       </article>
       <article class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.500 6.500l3 3M4 20l4.500-1 9.500-9.500a2.100 2.100 0 0 0-3-3L5.500 16z"/></svg></div>
@@ -407,7 +423,7 @@
         <div class="tag">Flexível</div>
         <h3>Diárias e periódico</h3>
         <p>Para quem precisa de reforço em dias específicos ou visitas semanais.</p>
-        <ul><li>Faxina periódica</li><li>Reforço em eventos e paradas</li><li>Jardinagem mensal</li></ul>
+        <ul><li>Faxina periódica</li><li>Reforço em eventos e paradas</li><li>Visitas semanais ou quinzenais</li></ul>
         <a class="btn ghost" href="#orcamento">Orçar diárias</a>
       </div>
     </div>
@@ -428,7 +444,7 @@
       <details><summary>Vocês levam os produtos e equipamentos?</summary><p>Sim. Levamos materiais e equipamentos de acordo com o escopo. Se preferir, podemos trabalhar com os insumos do próprio cliente.</p></details>
       <details><summary>Como é feita a cobertura quando alguém falta?</summary><p>Enviamos um substituto para que o posto não fique descoberto. Isso fica registrado no contrato.</p></details>
       <details><summary>Atendem fora de horário comercial, fins de semana e feriados?</summary><p>Sim, mediante combinação prévia. Para serviços pesados, como pós-obra e fachadas, é comum fazer fora do horário de funcionamento.</p></details>
-      <details><summary>Qual é a região de atendimento?</summary><p>Atendemos <span class="todo" data-cfg="cidade">sua cidade/região</span> e arredores. Consulte para outras localidades.</p></details>
+      <details><summary>Qual é a região de atendimento?</summary><p>Atendemos <span data-cfg="cidade">Sorocaba e Baixada Santista</span> e arredores. Consulte para outras localidades.</p></details>
     </div>
   </div>
 </section>
@@ -440,9 +456,9 @@
       <h2>Conte o que você precisa</h2>
       <p style="color:var(--muted)">Preencha o formulário e enviaremos sua solicitação direto pelo WhatsApp. Retornamos com os próximos passos.</p>
       <ul>
-        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.900v3a2 2 0 0 1-2.200 2 19.800 19.800 0 0 1-8.600-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.300 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></svg></span><div><b>Telefone / WhatsApp</b><small class="todo" data-cfg="telefone">(00) 00000-0000</small></div></li>
-        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><b>E-mail</b><small class="todo" data-cfg="email">contato@seudominio.com.br</small></div></li>
-        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.100 7-12a7 7 0 0 0-14 0c0 5.900 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/></svg></span><div><b>Região de atendimento</b><small class="todo" data-cfg="cidade">sua cidade/região</small></div></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.900v3a2 2 0 0 1-2.200 2 19.800 19.800 0 0 1-8.600-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.300 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></svg></span><div><b>Telefone / WhatsApp</b><small data-cfg="telefone">(13) 97405-8497</small></div></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><b>E-mail</b><small data-cfg="email">orbex.engenharia@gmail.com</small></div></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.100 7-12a7 7 0 0 0-14 0c0 5.900 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/></svg></span><div><b>Região de atendimento</b><small data-cfg="cidade">Sorocaba e Baixada Santista</small></div></li>
       </ul>
     </div>
     <form id="form-orc" novalidate>
@@ -462,7 +478,7 @@
           <select name="servico" required>
             <option value="">Selecione…</option>
             <option>Limpeza e conservação (contrato)</option><option>Limpeza pós-obra</option><option>Vidros e fachadas</option>
-            <option>Limpeza de ar-condicionado</option><option>PMOC (ar-condicionado)</option><option>Jardinagem e áreas externas</option><option>Manutenção predial</option><option>Higienização de reservatórios e estofados</option><option>Controle de pragas</option><option>Mais de um serviço</option>
+            <option>Limpeza de ar-condicionado</option><option>PMOC (ar-condicionado)</option><option>Lavagem de áreas externas</option><option>Manutenção predial</option><option>Higienização de reservatórios e estofados</option><option>Controle de pragas</option><option>Mais de um serviço</option>
           </select>
         </label>
       </div>
@@ -477,7 +493,7 @@
 
 <footer>
   <div class="wrap">
-    <div><strong style="color:#fff" data-cfg="nome">Nome da Empresa</strong> · Limpeza e serviços prediais<br>CNPJ <span class="todo" data-cfg="cnpj">00.000.000/0001-00</span></div>
+    <div><div class="foot-logo"><img src="img/orbex-horizontal-sem-subtitulo-branco.svg" alt="ORBEX"><span class="sub">CLEAN</span></div><strong style="color:#fff" data-cfg="nome">ORBEX Clean</strong> · Limpeza e serviços prediais · orbexclean.com.br<br>CNPJ <span class="todo" data-cfg="cnpj">00.000.000/0001-00</span></div>
     <div>© <span id="ano"></span> Todos os direitos reservados.</div>
   </div>
 </footer>
