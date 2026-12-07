@@ -116,6 +116,10 @@
   .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
   .card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(6,24,43,.12); }
+  .cards { display: flex; flex-wrap: wrap; justify-content: center; }
+  .cards .card { flex: 0 0 calc((100% - 36px) / 3); }
+  @media (max-width: 900px) { .cards .card { flex-basis: calc((100% - 18px) / 2); } }
+  @media (max-width: 620px) { .cards .card { flex-basis: 100%; } }
   .card { position: relative; }
   .badge { position: absolute; top: 18px; right: 18px; background: var(--accent); color: var(--accent-ink); font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: .25em .7em; border-radius: 999px; }
   .card .ico { width: 46px; height: 46px; border-radius: 12px; background: var(--brand-soft); display: grid; place-items: center; margin-bottom: 14px; }
@@ -337,12 +341,6 @@
         <p>Limpeza e desinfecção de caixas d'água, cisternas, estofados e carpetes, com laudo quando necessário.</p>
         <ul><li>Caixa d'água e reservatórios</li><li>Estofados e carpetes</li><li>Certificado do serviço</li></ul>
       </article>
-      <article class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h3>Controle de pragas</h3>
-        <p>Dedetização, desratização e prevenção com produtos regulamentados, em contrato periódico ou serviço pontual.</p>
-        <ul><li>Dedetização e desratização</li><li>Desinsetização</li><li>Certificado do serviço <span class="todo">(confirmar se terceirizado)</span></li></ul>
-      </article>
     </div>
   </div>
 </section>
@@ -480,7 +478,7 @@
           <select name="servico" required>
             <option value="">Selecione…</option>
             <option>Limpeza e conservação (contrato)</option><option>Limpeza pós-obra</option><option>Vidros e fachadas</option>
-            <option>Limpeza de ar-condicionado</option><option>PMOC (ar-condicionado)</option><option>Lavagem de áreas externas</option><option>Manutenção predial</option><option>Higienização de reservatórios e estofados</option><option>Controle de pragas</option><option>Mais de um serviço</option>
+            <option>Limpeza de ar-condicionado</option><option>PMOC (ar-condicionado)</option><option>Lavagem de áreas externas</option><option>Manutenção predial</option><option>Higienização de reservatórios e estofados</option><option>Mais de um serviço</option>
           </select>
         </label>
       </div>
