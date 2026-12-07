@@ -103,6 +103,8 @@
   .tile img.zoom { transform: scale(1.7); transform-origin: 31% 100%; }
   .tile:hover img.zoom { transform: scale(1.78); }
   .tile figcaption { position: absolute; inset: auto 0 0 0; padding: 36px 14px 12px; color: #fff; font-weight: 700; font-size: .95rem; background: linear-gradient(to top, rgba(6,24,43,.88), transparent); }
+  .tile::before { content: ""; position: absolute; z-index: 2; top: 10px; right: 10px; width: 42px; height: 42px; border-radius: 10px; background: url("img/orbex-icone-app.svg") center / cover; box-shadow: 0 4px 12px rgba(0,0,0,.3); }
+  .tile::after { content: ""; position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 5px; background: var(--accent); }
   .wave { display: block; width: 100%; height: 40px; fill: var(--bg); margin-bottom: -1px; }
 
   section { padding: 68px 0; }
@@ -266,7 +268,7 @@
       </ul>
     </div>
     <figure class="hero-photo">
-      <img src="img/hero.jpg" alt="Profissional de limpeza uniformizada com aspirador em ambiente corporativo" width="1200" height="1800" fetchpriority="high">
+      <img src="img/hero-orbex.jpg" alt="Profissional de limpeza uniformizada com aspirador em ambiente corporativo" width="1200" height="1800" fetchpriority="high">
       <figcaption><b>Um só fornecedor para o prédio inteiro</b>Limpeza, ar-condicionado, PMOC e manutenção predial.</figcaption>
     </figure>
   </div>
@@ -281,7 +283,7 @@
       <p>Do básico do dia a dia aos serviços pesados e pontuais. Você escolhe só o que precisa ou reúne tudo em um único contrato.</p>
     </div>
     <div class="gallery">
-      <figure class="tile"><img src="img/equipe.jpg" alt="Equipe uniformizada com equipamentos de limpeza" loading="lazy" width="1200" height="800" style="object-position:50% 40%"><figcaption>Limpeza e conservação</figcaption></figure>
+      <figure class="tile"><img src="img/equipe-orbex.jpg" alt="Equipe uniformizada com equipamentos de limpeza" loading="lazy" width="1200" height="800" style="object-position:16% 40%"><figcaption>Limpeza e conservação</figcaption></figure>
       <figure class="tile"><img src="img/vidros.jpg" alt="Profissionais limpando vidros de um prédio em altura" loading="lazy" width="1200" height="799" style="object-position:55% 50%"><figcaption>Vidros e fachadas</figcaption></figure>
       <figure class="tile"><img class="zoom" src="img/manutencao.jpg" alt="Profissional pintando a fachada de um prédio" loading="lazy" width="1200" height="955" style="object-position:30% 50%"><figcaption>Manutenção predial</figcaption></figure>
     </div>
@@ -494,7 +496,7 @@
 <footer>
   <div class="wrap">
     <div><div class="foot-logo"><img src="img/orbex-horizontal-sem-subtitulo-branco.svg" alt="ORBEX"><span class="sub">CLEAN</span></div><strong style="color:#fff" data-cfg="nome">ORBEX Clean</strong> · Limpeza e serviços prediais · orbexclean.com.br<br>CNPJ <span class="todo" data-cfg="cnpj">00.000.000/0001-00</span></div>
-    <div>© <span id="ano"></span> Todos os direitos reservados.</div>
+    <div>© <span id="ano"></span> Todos os direitos reservados.<br><small>Imagens ilustrativas.</small></div>
   </div>
 </footer>
 
